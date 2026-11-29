@@ -5,8 +5,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+#include <memory>
 
-#include <sys/types.h>
+
 
 namespace Network{
 
@@ -33,6 +34,7 @@ public:
 private:
     int m_fd;
 };
+
 
 int set_nonblocking(int fd);
 int set_tcp_nodelay(int fd);
