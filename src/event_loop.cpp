@@ -8,6 +8,10 @@ namespace {
 
 constexpr std::size_t EVLOOP_INITIAL_SIZE {4};
 
+int epoll_add(int epollfd, int fd, std::uint32_t events, void* ptr);
+int epoll_mod(int epollfd, int fd, std::uint32_t events, void* ptr);
+int epoll_del(int epollfd, int fd);
+
 } // anonymous namespace
 
 namespace Network {
@@ -23,7 +27,7 @@ EventLoop::EventLoop(int max_events, int timeout)
         
     if(timeout < -1){
         throw std::invalid_argument(
-                "timeout must be greater than or equal to 0"
+                "timeout must be greater than or equal to -1"
         );
     }
 }

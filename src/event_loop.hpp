@@ -14,11 +14,11 @@
 namespace Network {
 
 class EventLoop;
-struct closure;
+struct Closure;
 
-using Callback = std::function<void(EventLoop&, closure&);
+using Callback = std::function<void(EventLoop&, Closure&)>;
 
-struct closure{
+struct Closure{
     int fd {-1};
     std::vector<std::uint8_t> payload {};
     Callback call {};
@@ -51,7 +51,7 @@ public:
                            Closure closure
     );
 
-    int del_callback(closure& closure);
+    int del_callback(Closure& closure);
 
     int rearm_callback_read(Closure& closure);
 
