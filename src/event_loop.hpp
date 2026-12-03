@@ -16,7 +16,7 @@ namespace Network {
 class EventLoop;
 struct Closure;
 
-using Callback = std::function<void(EventLoop&, Closure&)>;
+using Callback = void (*)(EventLoop&, Closure&);
 
 struct Closure{
     int fd {-1};

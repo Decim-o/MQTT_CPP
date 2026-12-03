@@ -15,6 +15,7 @@
 *.swo
 *~
 
+*.sh
 .DS_Store
 .env
 /test-docker.sh
