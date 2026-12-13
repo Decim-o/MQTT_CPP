@@ -15,11 +15,16 @@ namespace Network {
 
 class EventLoop;
 struct Closure;
+enum class EventType {
+    Socket,
+    Timer,
+};
 
 using Callback = void (*)(EventLoop&, Closure&);
 
 struct Closure{
     int fd {-1};
+    EventType {EventType::Socket};
     std::vector<std::uint8_t> payload {};
     Callback call {};
 
@@ -44,10 +49,11 @@ public:
 
     int wait();
 
+    // Keep the closure and its descriptor alive while registered and during dispatch.
     void add_callback(Closure& closure);
 
-    void add_periodic_task(int interval,
-                           std::uint64_t initial_delay,
+    void add_periodic_task(int seconds,
+                           std::uint64_t nanoseconds,
                            Closure closure
     );
 
